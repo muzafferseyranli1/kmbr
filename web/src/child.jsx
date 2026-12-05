@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'preact/hooks'
 import { api, post, put, shrinkImage } from './api.js';
 import { SHORT_DAYS, TL, dayLabel, parseTL, tl } from './format.js';
 import { Camera, Check, Flame, Gift, Lock, Pencil, Star } from './icons.jsx';
+import { ChildHelp, helpSeen } from './help.jsx';
 import { useElapsed, useLive } from './live.js';
 import { InstallCard, PushCard, TxRow, groupByDay } from './shared.jsx';
 import { AlertBanner, Confetti, Sheet, Spinner, ToastHost, TopBar, useNav, useToast } from './ui.jsx';
@@ -42,6 +43,7 @@ export function ChildApp({ state, onParentLogin }) {
     self: <SelfReport data={data} nav={nav} reload={live.reload} />,
     goal: <GoalEdit data={data} nav={nav} reload={live.reload} />,
     history: <History data={data} nav={nav} reload={live.reload} />,
+    help: <ChildHelp data={data} nav={nav} />,
   };
 
   return (
@@ -80,6 +82,15 @@ function ChildHome({ data, state, nav, onParentLogin }) {
         </span>
       </div>
 
+      {!helpSeen() && (
+        <button class="card row help-intro" onClick={() => nav.push('help')}>
+          <span class="help-ico gold" style={{ fontSize: '22px' }}>?</span>
+          <span class="grow stack" style={{ gap: '2px', textAlign: 'left' }}>
+            <span class="h3">Kumbara nasıl çalışır?</span>
+            <span class="small">Paranın nasıl arttığını ve azaldığını 1 dakikada öğren.</span>
+          </span>
+        </button>
+      )}
       <PushCard vapidKey={state.vapidKey} text="Annen ya da baban ceza ya da bonus verdiğinde hemen haber al." />
       <InstallCard />
 
@@ -162,6 +173,10 @@ function ChildHome({ data, state, nav, onParentLogin }) {
         ✋ Ağzımdan kaçtı, kendim söylüyorum
       </button>
       {data.selfReportHalf && <p class="small" style={{ textAlign: 'center', marginTop: '-4px' }}>Kendin söylersen cezanın yarısını ödersin.</p>}
+
+      <button class="btn ghost" onClick={() => nav.push('help')}>
+        <span class="help-ico gold" style={{ width: '28px', height: '28px', fontSize: '16px' }}>?</span> Nasıl çalışır?
+      </button>
 
       {onParentLogin && (
         <button class="btn ghost push-bottom" onClick={onParentLogin}>

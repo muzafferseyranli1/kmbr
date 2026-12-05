@@ -316,3 +316,17 @@ textarea.input { padding: 12px 14px; min-height: 90px; resize: none; font-size: 
 .set-row .t b { font-size: 15px; font-weight: 900; }
 .input.sm { min-height: 44px; font-size: 16px; padding: 0 10px; }
 .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* ---------- nasıl çalışır ---------- */
+.help-intro { border: 2px solid var(--gold); background: #fff8e6; width: 100%; }
+.help-row { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+.help-row:first-child { border-top: 0; }
+.stack > .help-row { border-top: 0; padding: 0; }
+.help-ico { width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 18px; font-weight: 900; }
+.help-ico.green { background: var(--green-soft); color: var(--green-text); }
+.help-ico.red { background: var(--red-soft); color: var(--red-text); }
+.help-ico.orange { background: var(--orange-soft); color: var(--orange-text); }
+.help-ico.blue { background: var(--blue-soft); color: var(--blue); }
+.help-ico.grey { background: var(--line); color: var(--muted); }
+.help-ico.gold { background: var(--gold); color: var(--gold-text); }
+.help-num { width: 28px; height: 28px; border-radius: 50%; background: var(--orange); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 15px; flex-shrink: 0; }

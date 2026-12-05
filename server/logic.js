@@ -596,6 +596,8 @@ export function createCore(db, opts = {}) {
       gradeHigh: s.gradeHigh,
       lockMinutes: s.lockMinutes,
       selfReportHalf: s.selfReportHalf,
+      streakRules: s.streak,
+      allowNegative: s.allowNegative,
       tx,
       serverTime: n.toISOString(),
     };

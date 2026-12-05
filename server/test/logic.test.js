@@ -152,6 +152,9 @@ describe('temiz gün serisi', () => {
     assert.equal(streakTx[0].day, '2026-12-04');
     assert.equal(s.streak.next.days, 7);
     assert.equal(s.streak.next.remaining, 4);
+    // çocuğun "Nasıl çalışır?" ekranı seri kurallarını özetten okur
+    assert.deepEqual(s.streakRules, [{ days: 3, amount: 5000 }, { days: 7, amount: 10000 }]);
+    assert.equal(s.allowNegative, false);
   });
 });
 
