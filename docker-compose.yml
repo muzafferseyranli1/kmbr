@@ -1,0 +1,32 @@
+# Kumbara: uygulama + otomatik HTTPS (Caddy).
+# Kullanım: .env dosyasına DOMAIN yaz, sonra: docker compose up -d --build
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      PUBLIC_URL: https://${DOMAIN:?DOMAIN .env dosyasında olmalı}
+      SETUP_TOKEN: ${SETUP_TOKEN:-}
+    volumes:
+      - kumbara-data:/data
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      - app
+
+volumes:
+  kumbara-data:
+  caddy-data:
+  caddy-config:

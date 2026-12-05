@@ -1,0 +1,17 @@
+# Sunucuda zaten bir web sunucusu / panel (nginx, Apache, Plesk, aaPanel...) 80 ve 443'ü kullanıyorsa
+# Caddy yerine bunu kullan: uygulama yalnızca 127.0.0.1:8080'de dinler, HTTPS'i panel verir.
+# Kullanım: docker compose -f docker-compose.panel.yml up -d --build
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      PUBLIC_URL: https://${DOMAIN:?DOMAIN .env dosyasında olmalı}
+      SETUP_TOKEN: ${SETUP_TOKEN:-}
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - kumbara-data:/data
+
+volumes:
+  kumbara-data:
