@@ -28,9 +28,9 @@ Geliştirirken: bir terminalde `npm start`, diğerinde `npm run dev` (Vite, `htt
 3. Ayarlar:
    - **Build pack:** Dockerfile (depodaki `Dockerfile` kullanılır)
    - **Ports exposes:** `8080`
-   - **Domain:** ör. `https://kumbara.derinsoft.com.tr` (HTTPS'i Coolify verir)
+   - **Domain:** ör. `https://kumbara.ornek.com.tr` (HTTPS'i Coolify verir)
    - **Persistent storage:** Volume, hedef yol (destination path) `/data` — veritabanı, fotoğraflar ve bildirim anahtarları burada durur. **Bunu eklemeden yayına alma**, yoksa her güncellemede veriler silinir.
-   - **Environment variables:** `PUBLIC_URL=https://kumbara.derinsoft.com.tr`
+   - **Environment variables:** `PUBLIC_URL=https://kumbara.ornek.com.tr`
 4. **Deploy**. Kayıtlarda (Logs) `İlk kurulum kodu: XXXX-XXXX` satırını bul.
 5. Ebeveyn telefonunda Chrome ile adresi aç, kurulum kodunu, çocuğun adını, kendi adını ve PIN'ini gir.
 6. Chrome menüsü › **Ana ekrana ekle** ile uygulamayı kur, **Bildirimleri aç**'a bas.
